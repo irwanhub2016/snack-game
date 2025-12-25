@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ular Pintar - Game Edukatif untuk Anak</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu active">
+            <div class="menu-content">
+                <h1 class="game-title">🐍 Ular Pintar 🍎</h1>
+                <p class="subtitle">Game Edukatif yang Seru!</p>
+                
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" onclick="showCharacterSelect()">
+                        <span class="btn-icon">🎮</span>
+                        Mulai Bermain
+                    </button>
+                    <button class="btn btn-secondary" onclick="showLevelSelect()">
+                        <span class="btn-icon">🎯</span>
+                        Pilih Level
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSettings()">
+                        <span class="btn-icon">⚙️</span>
+                        Pengaturan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Selection -->
+        <div id="characterSelect" class="menu">
+            <div class="menu-content">
+                <h2 class="menu-title">Pilih Ularmu! 🐍</h2>
+                <div class="character-grid">
+                    <div class="character-card" onclick="selectCharacter('green')">
+                        <div class="character-preview green-snake"></div>
+                        <p>Ular Hijau</p>
+                    </div>
+                    <div class="character-card" onclick="selectCharacter('blue')">
+                        <div class="character-preview blue-snake"></div>
+                        <p>Ular Biru</p>
+                    </div>
+                    <div class="character-card" onclick="selectCharacter('pink')">
+                        <div class="character-preview pink-snake"></div>
+                        <p>Ular Pink</p>
+                    </div>
+                    <div class="character-card" onclick="selectCharacter('rainbow')">
+                        <div class="character-preview rainbow-snake"></div>
+                        <p>Ular Pelangi</p>
+                    </div>
+                    <div class="character-card" onclick="selectCharacter('orange')">
+                        <div class="character-preview orange-snake"></div>
+                        <p>Ular Oranye</p>
+                    </div>
+                    <div class="character-card" onclick="selectCharacter('purple')">
+                        <div class="character-preview purple-snake"></div>
+                        <p>Ular Ungu</p>
+                    </div>
+                </div>
+                <button class="btn btn-back" onclick="showMainMenu()">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Selection -->
+        <div id="levelSelect" class="menu">
+            <div class="menu-content">
+                <h2 class="menu-title">Pilih Level! 🎯</h2>
+                <div class="level-grid">
+                    <div class="level-card" onclick="selectLevel(1)">
+                        <div class="level-icon">🌱</div>
+                        <h3>Level 1</h3>
+                        <p>Pemula</p>
+                        <span class="level-speed">Sangat Pelan</span>
+                    </div>
+                    <div class="level-card" onclick="selectLevel(2)">
+                        <div class="level-icon">🌿</div>
+                        <h3>Level 2</h3>
+                        <p>Mudah</p>
+                        <span class="level-speed">Pelan</span>
+                    </div>
+                    <div class="level-card" onclick="selectLevel(3)">
+                        <div class="level-icon">🌳</div>
+                        <h3>Level 3</h3>
+                        <p>Sedang</p>
+                        <span class="level-speed">Normal</span>
+                    </div>
+                    <div class="level-card" onclick="selectLevel(4)">
+                        <div class="level-icon">⚡</div>
+                        <h3>Level 4</h3>
+                        <p>Sulit</p>
+                        <span class="level-speed">Cepat</span>
+                    </div>
+                    <div class="level-card" onclick="selectLevel(5)">
+                        <div class="level-icon">🚀</div>
+                        <h3>Level 5</h3>
+                        <p>Ahli</p>
+                        <span class="level-speed">Sangat Cepat</span>
+                    </div>
+                </div>
+                <button class="btn btn-back" onclick="showMainMenu()">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings" class="menu">
+            <div class="menu-content">
+                <h2 class="menu-title">Pengaturan ⚙️</h2>
+                <div class="settings-container">
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <span class="setting-icon">🔊</span>
+                            Suara Efek
+                        </label>
+                        <div class="toggle-container">
+                            <input type="checkbox" id="soundToggle" class="toggle-checkbox" checked>
+                            <label for="soundToggle" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <span class="setting-icon">🎵</span>
+                            Volume
+                        </label>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+                        <span id="volumeValue" class="volume-value">70%</span>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <span class="setting-icon">📏</span>
+                            Ukuran Grid
+                        </label>
+                        <select id="gridSize" class="grid-select">
+                            <option value="15">Kecil (15x15)</option>
+                            <option value="20" selected>Sedang (20x20)</option>
+                            <option value="25">Besar (25x25)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-back" onclick="showMainMenu()">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-container">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-box">
+                        <span class="info-label">Skor:</span>
+                        <span id="score" class="info-value">0</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Level:</span>
+                        <span id="currentLevel" class="info-value">1</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Buah:</span>
+                        <span id="fruitCount" class="info-value">0</span>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button id="pauseBtn" class="control-btn" onclick="togglePause()">
+                        <span id="pauseIcon">⏸️</span>
+                    </button>
+                    <button class="control-btn" onclick="showMainMenu()">
+                        🏠
+                    </button>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+                <div id="startOverlay" class="overlay">
+                    <div class="overlay-content">
+                        <h2>Siap Bermain? 🎮</h2>
+                        <p>Gunakan tombol panah (←↑→↓) untuk menggerakkan ular</p>
+                        <button class="btn btn-primary btn-large" onclick="startGame()">
+                            <span class="btn-icon">▶️</span>
+                            Mulai!
+                        </button>
+                    </div>
+                </div>
+                <div id="pauseOverlay" class="overlay hidden">
+                    <div class="overlay-content">
+                        <h2>Jeda ⏸️</h2>
+                        <p>Game dihentikan sementara</p>
+                        <button class="btn btn-primary" onclick="togglePause()">
+                            <span class="btn-icon">▶️</span>
+                            Lanjutkan
+                        </button>
+                        <button class="btn btn-secondary" onclick="showMainMenu()">
+                            🏠 Menu Utama
+                        </button>
+                    </div>
+                </div>
+                <div id="gameOverOverlay" class="overlay hidden">
+                    <div class="overlay-content">
+                        <h2 class="game-over-title">Yuk Coba Lagi! 😊</h2>
+                        <div class="game-over-stats">
+                            <p>🏆 Skor Akhir: <span id="finalScore">0</span></p>
+                            <p>🍎 Buah Dimakan: <span id="finalFruits">0</span></p>
+                        </div>
+                        <div class="game-over-message" id="encouragementMessage">
+                            Kamu sudah hebat! Mari bermain lagi!
+                        </div>
+                        <div class="game-over-buttons">
+                            <button class="btn btn-primary btn-large" onclick="restartGame()">
+                                <span class="btn-icon">🔄</span>
+                                Main Lagi
+                            </button>
+                            <button class="btn btn-secondary" onclick="showMainMenu()">
+                                🏠 Menu Utama
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <div class="controls-help">
+                    <span class="control-key">←</span>
+                    <span class="control-key">↑</span>
+                    <span class="control-key">↓</span>
+                    <span class="control-key">→</span>
+                    <span class="control-text">Gunakan tombol panah untuk bermain</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
