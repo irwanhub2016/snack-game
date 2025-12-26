@@ -28,14 +28,20 @@ Game Snake interaktif dan edukatif yang dirancang khusus untuk anak-anak dengan 
   5. **Level 5 - Ahli** 🚀: Untuk pemain berpengalaman
 
 ### ⚙️ Pengaturan
-- **Kontrol Suara**: Aktifkan/nonaktifkan efek suara
-- **Volume**: Atur tingkat volume sesuai keinginan
+- **Kontrol Suara Efek**: Aktifkan/nonaktifkan sound effects
+- **Kontrol Suara Ngomong**: Aktifkan/nonaktifkan voice/speech (bisa diatur terpisah!)
+- **Volume**: Atur tingkat volume sesuai keinginan (0-100%)
 - **Ukuran Grid**: Pilih ukuran papan permainan (kecil, sedang, besar)
 
 ### 🎵 Audio
 - Suara lucu saat ular makan buah
 - Efek suara yang menyenangkan saat game berakhir
+- **🗣️ BARU: Suara Ngomong!** - Game akan berbicara dalam Bahasa Indonesia:
+  - Saat game mulai: "Ayo mulai!", "Selamat bermain!"
+  - Saat berhasil (setiap 5 buah): "Hebat!", "Mantap!", "Bagus!"
+  - Saat game over: "Yuk coba lagi!", "Jangan menyerah!"
 - Volume yang dapat disesuaikan
+- Kontrol terpisah untuk suara efek dan suara ngomong
 
 ### 🎲 Kontrol Game
 - **Tombol Start**: Mulai permainan
@@ -91,6 +97,7 @@ Kemudian buka browser dan akses `http://localhost:8000`
 - **JavaScript**: Logika game dan interaktivitas
 - **Canvas API**: Rendering grafis game
 - **Web Audio API**: Efek suara yang dinamis
+- **Web Speech Synthesis API**: 🗣️ Suara ngomong dalam Bahasa Indonesia (NEW!)
 - **Google Fonts**: Font yang cantik dan mudah dibaca (Fredoka One & Poppins)
 
 ## 📱 Responsif
@@ -111,9 +118,20 @@ Game ini dioptimalkan untuk berbagai ukuran layar:
 
 ## 🔊 Fitur Audio
 
+### Sound Effects
 - Suara "ding" yang lucu saat makan buah
 - Suara yang lembut saat game berakhir
-- Kontrol volume yang mudah digunakan
+
+### 🗣️ Voice/Speech (NEW!)
+- **Game berbicara dalam Bahasa Indonesia!**
+- Menggunakan Web Speech Synthesis API
+- 19 variasi pesan voice yang berbeda
+- Suara ceria dan ramah anak
+- Bisa diatur terpisah dari sound effects
+
+### Kontrol
+- Toggle terpisah untuk efek dan voice
+- Volume slider (0-100%)
 - Opsi untuk mematikan suara sepenuhnya
 
 ## 🌟 Pesan Motivasi

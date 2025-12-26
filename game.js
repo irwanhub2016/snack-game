@@ -58,11 +58,43 @@ const ctx = canvas.getContext('2d');
 let audioContext;
 let soundEnabled = true;
 
+// Speech Synthesis for Voice
+let speechSynthesis = window.speechSynthesis;
+let voiceEnabled = true;
+
 // Initialize audio context
 function initAudioContext() {
     if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
     }
+}
+
+// Speak text using Web Speech API
+function speak(text, rate = 1.0, pitch = 1.2) {
+    if (!voiceEnabled || !soundEnabled) return;
+    
+    // Cancel any ongoing speech
+    speechSynthesis.cancel();
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    
+    // Set voice properties
+    utterance.rate = rate; // Speed (0.1 to 10)
+    utterance.pitch = pitch; // Pitch (0 to 2)
+    utterance.volume = config.volume; // Volume (0 to 1)
+    utterance.lang = 'id-ID'; // Indonesian language
+    
+    // Try to use Indonesian voice if available
+    const voices = speechSynthesis.getVoices();
+    const indonesianVoice = voices.find(voice => 
+        voice.lang === 'id-ID' || voice.lang === 'id'
+    );
+    
+    if (indonesianVoice) {
+        utterance.voice = indonesianVoice;
+    }
+    
+    speechSynthesis.speak(utterance);
 }
 
 // Play eating sound
@@ -182,6 +214,15 @@ document.getElementById('soundToggle').addEventListener('change', (e) => {
     soundEnabled = e.target.checked;
 });
 
+document.getElementById('voiceToggle').addEventListener('change', (e) => {
+    voiceEnabled = e.target.checked;
+    
+    // Cancel any ongoing speech when voice is turned off
+    if (!voiceEnabled) {
+        speechSynthesis.cancel();
+    }
+});
+
 document.getElementById('volumeSlider').addEventListener('input', (e) => {
     const volume = e.target.value;
     config.volume = volume / 100;
@@ -231,6 +272,18 @@ function startGame() {
     initAudioContext();
     document.getElementById('startOverlay').classList.add('hidden');
     gameState.isRunning = true;
+    
+    // Speak when game starts
+    const startMessages = [
+        'Ayo mulai!',
+        'Selamat bermain!',
+        'Yuk main!',
+        'Semangat!',
+        'Siap bermain!'
+    ];
+    const randomStart = startMessages[Math.floor(Math.random() * startMessages.length)];
+    speak(randomStart, 1.1, 1.3);
+    
     gameLoop();
 }
 
@@ -277,6 +330,21 @@ function updateGame() {
         gameState.fruitCount++;
         playEatSound();
         generateFood();
+        
+        // Speak encouragement every 5 fruits
+        if (gameState.fruitCount % 5 === 0) {
+            const successMessages = [
+                'Bagus!',
+                'Hebat!',
+                'Mantap!',
+                'Keren!',
+                'Luar biasa!',
+                'Pintar sekali!',
+                'Wow!'
+            ];
+            const randomSuccess = successMessages[Math.floor(Math.random() * successMessages.length)];
+            speak(randomSuccess, 1.2, 1.4);
+        }
         
         // Increase speed gradually
         if (gameState.speed > config.initialSpeed - config.maxSpeedIncrease) {
@@ -453,6 +521,23 @@ function endGame() {
     const randomMessage = encouragementMessages[Math.floor(Math.random() * encouragementMessages.length)];
     document.getElementById('encouragementMessage').textContent = randomMessage;
     
+    // Speak game over message
+    const gameOverMessages = [
+        'Yuk coba lagi!',
+        'Jangan menyerah!',
+        'Hampir berhasil!',
+        'Kamu hebat!',
+        'Main lagi yuk!',
+        'Ayo coba lagi!',
+        'Semangat terus!'
+    ];
+    const randomGameOver = gameOverMessages[Math.floor(Math.random() * gameOverMessages.length)];
+    
+    // Delay speech slightly so it doesn't overlap with game over sound
+    setTimeout(() => {
+        speak(randomGameOver, 1.0, 1.2);
+    }, 300);
+    
     // Show game over overlay
     document.getElementById('gameOverOverlay').classList.remove('hidden');
 }
@@ -554,6 +639,14 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
 // Initialize on page load
 window.addEventListener('load', () => {
     resizeCanvas();
+    
+    // Load voices for speech synthesis
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = () => {
+            speechSynthesis.getVoices();
+        };
+    }
+    
     // Show main menu by default
     showMainMenu();
 });
